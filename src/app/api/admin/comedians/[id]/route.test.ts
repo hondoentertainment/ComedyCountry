@@ -6,6 +6,8 @@ vi.mock("next-auth", () => ({ getServerSession: vi.fn() }));
 vi.mock("@/lib/auth", () => ({ authOptions: {} }));
 vi.mock("@/lib/prisma", () => ({
   prisma: {
+    // requireAdmin re-reads the role from the database on every request.
+    user: { findUnique: vi.fn() },
     comedian: {
       findUnique: vi.fn(),
       update: vi.fn(),
@@ -48,10 +50,10 @@ describe("GET /api/admin/comedians/[id]", () => {
     await assertError(res, 401, "Not authenticated");
   });
 
-  it("returns 401 when not admin", async () => {
+  it("returns 403 when not admin", async () => {
     mockUserSession();
     const res = await GET(req.get("/api/admin/comedians/comedian-1"), params);
-    await assertError(res, 401, "Not authorized");
+    await assertError(res, 403, "Not authorized");
   });
 
   it("returns 404 when comedian not found", async () => {
@@ -98,13 +100,13 @@ describe("PATCH /api/admin/comedians/[id]", () => {
     await assertError(res, 401, "Not authenticated");
   });
 
-  it("returns 401 when not admin", async () => {
+  it("returns 403 when not admin", async () => {
     mockUserSession();
     const res = await PATCH(
       req.patch("/api/admin/comedians/comedian-1", { name: "Updated" }),
       params
     );
-    await assertError(res, 401, "Not authorized");
+    await assertError(res, 403, "Not authorized");
   });
 
   it("updates comedian name", async () => {
@@ -250,10 +252,10 @@ describe("DELETE /api/admin/comedians/[id]", () => {
     await assertError(res, 401, "Not authenticated");
   });
 
-  it("returns 401 when not admin", async () => {
+  it("returns 403 when not admin", async () => {
     mockUserSession();
     const res = await DELETE(req.delete("/api/admin/comedians/comedian-1"), params);
-    await assertError(res, 401, "Not authorized");
+    await assertError(res, 403, "Not authorized");
   });
 
   it("deletes comedian and returns confirmation", async () => {

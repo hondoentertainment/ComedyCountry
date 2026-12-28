@@ -18,7 +18,7 @@ test.describe("Event Detail", () => {
     const eventLink = page.locator('a[href^="/events/"]').first();
     if ((await eventLink.count()) > 0) {
       await eventLink.click();
-      await expect(page.getByRole("heading", { name: /rate this show|reviews/i })).toBeVisible({ timeout: 5000 });
+      await expect(page.getByRole("heading", { name: "Reviews", exact: true })).toBeVisible({ timeout: 5000 });
     }
   });
 });

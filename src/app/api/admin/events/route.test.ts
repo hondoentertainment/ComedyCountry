@@ -6,6 +6,8 @@ vi.mock("next-auth", () => ({ getServerSession: vi.fn() }));
 vi.mock("@/lib/auth", () => ({ authOptions: {} }));
 vi.mock("@/lib/prisma", () => ({
   prisma: {
+    // requireAdmin re-reads the role from the database on every request.
+    user: { findUnique: vi.fn() },
     event: {
       findMany: vi.fn(),
       count: vi.fn(),
@@ -45,10 +47,10 @@ describe("GET /api/admin/events", () => {
     await assertError(res, 401, "Not authenticated");
   });
 
-  it("returns 401 when not admin", async () => {
+  it("returns 403 when not admin", async () => {
     mockUserSession();
     const res = await GET(req.get("/api/admin/events"));
-    await assertError(res, 401, "Not authorized");
+    await assertError(res, 403, "Not authorized");
   });
 
   it("returns paginated list of events", async () => {
@@ -196,12 +198,12 @@ describe("POST /api/admin/events", () => {
     await assertError(res, 401, "Not authenticated");
   });
 
-  it("returns 401 when not admin", async () => {
+  it("returns 403 when not admin", async () => {
     mockUserSession();
     const res = await POST(
       req.post("/api/admin/events", { venueId: "v1", date: "2025-06-01" })
     );
-    await assertError(res, 401, "Not authorized");
+    await assertError(res, 403, "Not authorized");
   });
 
   it("returns 400 when venueId is missing", async () => {

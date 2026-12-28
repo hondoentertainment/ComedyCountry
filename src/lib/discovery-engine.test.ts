@@ -56,6 +56,10 @@ vi.mock("./prisma", () => ({
   },
 }));
 
+vi.mock("./scene-intelligence", () => ({
+  computeSceneIntelligence: vi.fn().mockResolvedValue(null),
+}));
+
 import { prisma } from "./prisma";
 
 const mockPrisma = prisma as unknown as {
@@ -597,14 +601,14 @@ describe("discovery-engine", () => {
           id: "event-match",
           title: "Dark Comedy Night",
           date: futureDate,
-          venue: { id: "v1", name: "Club A", latitude: null, longitude: null },
+          venue: { id: "v1", name: "Club A", city: "Nashville", state: "TN", latitude: null, longitude: null },
           comedians: [{ comedian: { id: "c1", genres: [{ genre: "dark" }] } }],
         },
         {
           id: "event-random",
           title: "Random Show",
           date: futureDate,
-          venue: { id: "v2", name: "Club B", latitude: null, longitude: null },
+          venue: { id: "v2", name: "Club B", city: "Nashville", state: "TN", latitude: null, longitude: null },
           comedians: [
             { comedian: { id: "c2", genres: [{ genre: "improv" }] } },
           ],
@@ -637,7 +641,7 @@ describe("discovery-engine", () => {
           id: "event-social",
           title: "Social Show",
           date: futureDate,
-          venue: { id: "v1", name: "Club A", latitude: null, longitude: null },
+          venue: { id: "v1", name: "Club A", city: "Nashville", state: "TN", latitude: null, longitude: null },
           comedians: [
             { comedian: { id: "c1", genres: [{ genre: "standup" }] } },
           ],
@@ -646,7 +650,7 @@ describe("discovery-engine", () => {
           id: "event-solo",
           title: "Solo Show",
           date: futureDate,
-          venue: { id: "v2", name: "Club B", latitude: null, longitude: null },
+          venue: { id: "v2", name: "Club B", city: "Nashville", state: "TN", latitude: null, longitude: null },
           comedians: [
             { comedian: { id: "c2", genres: [{ genre: "standup" }] } },
           ],
@@ -688,6 +692,8 @@ describe("discovery-engine", () => {
           title: `Show ${i}`,
           date: futureDate,
           venue: {
+            city: "Nashville",
+            state: "TN",
             id: `v${i}`,
             name: `Club ${i}`,
             latitude: null,
@@ -712,14 +718,14 @@ describe("discovery-engine", () => {
           id: "event-boosted",
           title: "Boosted Show",
           date: futureDate,
-          venue: { id: "v1", name: "Club A", latitude: null, longitude: null },
+          venue: { id: "v1", name: "Club A", city: "Nashville", state: "TN", latitude: null, longitude: null },
           comedians: [{ comedian: { id: "c1", genres: [] } }],
         },
         {
           id: "event-normal",
           title: "Normal Show",
           date: futureDate,
-          venue: { id: "v2", name: "Club B", latitude: null, longitude: null },
+          venue: { id: "v2", name: "Club B", city: "Nashville", state: "TN", latitude: null, longitude: null },
           comedians: [{ comedian: { id: "c2", genres: [] } }],
         },
       ]);
@@ -760,7 +766,7 @@ describe("discovery-engine", () => {
           id: "tonight-1",
           title: "Tonight Show",
           date: new Date(),
-          venue: { id: "v1", name: "Club A", latitude: null, longitude: null },
+          venue: { id: "v1", name: "Club A", city: "Nashville", state: "TN", latitude: null, longitude: null },
           comedians: [{ comedian: { id: "c1", genres: [{ genre: "dark" }] } }],
         },
       ]);
@@ -790,14 +796,14 @@ describe("discovery-engine", () => {
           id: "tonight-match",
           title: "Dark Comedy Night",
           date: new Date(),
-          venue: { id: "v1", name: "Club A", latitude: null, longitude: null },
+          venue: { id: "v1", name: "Club A", city: "Nashville", state: "TN", latitude: null, longitude: null },
           comedians: [{ comedian: { id: "c1", genres: [{ genre: "dark" }] } }],
         },
         {
           id: "tonight-mismatch",
           title: "Improv Night",
           date: new Date(),
-          venue: { id: "v2", name: "Club B", latitude: null, longitude: null },
+          venue: { id: "v2", name: "Club B", city: "Nashville", state: "TN", latitude: null, longitude: null },
           comedians: [
             { comedian: { id: "c2", genres: [{ genre: "improv" }] } },
           ],
@@ -856,7 +862,7 @@ describe("discovery-engine", () => {
           date: new Date(Date.now() + 86400000),
           venue: {
             id: "v1",
-            name: "Nearby Club",
+            name: "Nearby Club", city: "Nashville", state: "TN",
             latitude: 36.16,
             longitude: -86.78,
           },
@@ -868,7 +874,7 @@ describe("discovery-engine", () => {
           date: new Date(Date.now() + 86400000),
           venue: {
             id: "v2",
-            name: "Far Club",
+            name: "Far Club", city: "Nashville", state: "TN",
             latitude: 40.71,
             longitude: -74.01,
           },
@@ -905,7 +911,7 @@ describe("discovery-engine", () => {
           id: "event-1",
           title: "Viral Show",
           date: new Date(Date.now() + 86400000),
-          venue: { id: "v1", name: "Club", latitude: 36.16, longitude: -86.78 },
+          venue: { id: "v1", name: "Club", city: "Nashville", state: "TN", latitude: 36.16, longitude: -86.78 },
           comedians: [{ comedian: { id: "c1", genres: [] } }],
         },
       ]);
@@ -952,7 +958,7 @@ describe("discovery-engine", () => {
             id: "event-1",
             title: "Comedy Night",
             date: futureDate,
-            venue: { id: "v1", name: "Club A" },
+            venue: { id: "v1", name: "Club A", city: "Nashville", state: "TN" },
             comedians: [],
           },
         },
@@ -962,7 +968,7 @@ describe("discovery-engine", () => {
             id: "event-1",
             title: "Comedy Night",
             date: futureDate,
-            venue: { id: "v1", name: "Club A" },
+            venue: { id: "v1", name: "Club A", city: "Nashville", state: "TN" },
             comedians: [],
           },
         },
@@ -991,7 +997,7 @@ describe("discovery-engine", () => {
             id: "event-many",
             title: "Popular Show",
             date: futureDate,
-            venue: { id: "v1", name: "Club A" },
+            venue: { id: "v1", name: "Club A", city: "Nashville", state: "TN" },
             comedians: [],
           },
         },
@@ -1001,7 +1007,7 @@ describe("discovery-engine", () => {
             id: "event-many",
             title: "Popular Show",
             date: futureDate,
-            venue: { id: "v1", name: "Club A" },
+            venue: { id: "v1", name: "Club A", city: "Nashville", state: "TN" },
             comedians: [],
           },
         },
@@ -1011,7 +1017,7 @@ describe("discovery-engine", () => {
             id: "event-many",
             title: "Popular Show",
             date: futureDate,
-            venue: { id: "v1", name: "Club A" },
+            venue: { id: "v1", name: "Club A", city: "Nashville", state: "TN" },
             comedians: [],
           },
         },
@@ -1021,7 +1027,7 @@ describe("discovery-engine", () => {
             id: "event-few",
             title: "Small Show",
             date: futureDate,
-            venue: { id: "v2", name: "Club B" },
+            venue: { id: "v2", name: "Club B", city: "Nashville", state: "TN" },
             comedians: [],
           },
         },
@@ -1053,7 +1059,7 @@ describe("discovery-engine", () => {
             id: "event-1",
             title: "Show",
             date: new Date(Date.now() + 86400000),
-            venue: { id: "v1", name: "Club" },
+            venue: { id: "v1", name: "Club", city: "Nashville", state: "TN" },
             comedians: [],
           },
         },
@@ -1602,7 +1608,7 @@ describe("discovery-engine", () => {
           id: "event-1",
           title: "Popular Show",
           date: futureDate,
-          venue: { id: "v1", name: "Club A", latitude: null, longitude: null },
+          venue: { id: "v1", name: "Club A", city: "Nashville", state: "TN", latitude: null, longitude: null },
           comedians: [
             { comedian: { id: "c1", genres: [{ genre: "standup" }] } },
           ],

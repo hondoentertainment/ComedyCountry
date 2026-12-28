@@ -88,6 +88,9 @@ jobs:
       - name: Apply database migrations
         run: npx prisma migrate deploy
 
+      - name: Check that migrations match schema.prisma
+        run: npx prisma migrate diff --from-url "$DIRECT_DATABASE_URL" --to-schema-datamodel prisma/schema.prisma --exit-code
+
       - name: Lint
         run: npm run lint
 
@@ -159,9 +162,8 @@ jobs:
           if-no-files-found: ignore
 
   unit-tests:
-    name: Unit test diagnostics
+    name: Unit tests
     runs-on: ubuntu-latest
-    continue-on-error: true
 
     services:
       postgres:

@@ -5,7 +5,7 @@ test.describe("Venues Page", () => {
     await page.goto("/venues");
     await expect(page.getByRole("heading", { name: "Venues", level: 1 })).toBeVisible();
     await expect(
-      page.getByText(/Browse comedy venues nationwide/i)
+      page.getByText(/clubs, theaters, and comedy spots/i)
     ).toBeVisible();
   });
 
@@ -15,19 +15,19 @@ test.describe("Venues Page", () => {
     await expect(page.getByRole("combobox", { name: /state/i })).toBeVisible();
     await expect(page.getByPlaceholder("City")).toBeVisible();
     await expect(page.getByRole("combobox", { name: /type/i })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Filter" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Filter", exact: true })).toBeVisible();
   });
 
   test("filter form submits and updates URL", async ({ page }) => {
     await page.goto("/venues");
     await page.getByPlaceholder("Search venues...").fill("test");
-    await page.getByRole("button", { name: "Filter" }).click();
+    await page.getByRole("button", { name: "Filter", exact: true }).click();
     await expect(page).toHaveURL(/search=test/);
   });
 
   test("displays venues found count", async ({ page }) => {
     await page.goto("/venues");
-    await expect(page.getByText(/venue(s)? found/i)).toBeVisible();
+    await expect(page.getByText(/\d+ venues? --/i)).toBeVisible();
   });
 
   test("venue list items are clickable", async ({ page }) => {
@@ -45,7 +45,7 @@ test.describe("Venues Page", () => {
   test("handles empty state when no venues match", async ({ page }) => {
     await page.goto("/venues?search=nonexistent-xyz-12345");
     await expect(page.getByText(/No venues found/i)).toBeVisible();
-    await expect(page.getByRole("link", { name: "Browse all venues" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Clear filters" })).toBeVisible();
   });
 });
 

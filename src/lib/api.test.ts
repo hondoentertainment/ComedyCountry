@@ -160,8 +160,8 @@ describe("jsonError", () => {
 });
 
 describe("logInfo", () => {
-  it("logs structured JSON to console.log via logger.info", () => {
-    const spy = vi.spyOn(console, "log").mockImplementation(() => {});
+  it("logs structured JSON to console.info via logger.info", () => {
+    const spy = vi.spyOn(console, "info").mockImplementation(() => {});
     const request = createRequest("http://localhost/api/test", {
       "x-request-id": "log-1",
     });
@@ -211,8 +211,7 @@ describe("logError", () => {
     logError(request, "String error", "just a string");
 
     const logged = JSON.parse(spy.mock.calls[0][0] as string);
-    expect(logged.context.error.message).toBe("just a string");
-    expect(logged.context.errorDetail.message).toBe("just a string");
+    expect(logged.error.message).toBe("just a string");
 
     spy.mockRestore();
   });

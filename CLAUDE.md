@@ -88,4 +88,4 @@ See `.env.example` for the full list.
 
 ## CI/CD
 
-GitHub Actions runs on push/PR to main: lint → typecheck → unit tests → DB migrate & seed → E2E tests. Deployment is via Vercel with cron jobs for location alerts (daily 9AM UTC) and event reminders (every 15 min).
+GitHub Actions runs on push/PR to main: lint → typecheck → unit tests → DB migrate, schema drift check & seed → E2E tests. Unit test failures block the build. After editing `schema.prisma`, commit a migration or the drift check fails. Deployment is via Vercel with cron jobs for location alerts (daily 9AM UTC) and event reminders (every 15 min).

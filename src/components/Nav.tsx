@@ -18,31 +18,54 @@ const navItems = [
   { href: "/lists", label: "Lists" },
 ];
 
-const moreItems = [
-  { href: "/map", label: "Map" },
-  { href: "/feed", label: "Feed" },
-  { href: "/discover", label: "Discovery Feed" },
-  { href: "/for-you", label: "For You" },
-  { href: "/trending", label: "Trending" },
-  { href: "/news", label: "News" },
-  { href: "/specials", label: "Specials" },
-  { href: "/following", label: "Following" },
-  { href: "/tickets", label: "My Tickets" },
-  { href: "/taste-profile", label: "Taste Profile" },
-  { href: "/friends", label: "Friends" },
-  { href: "/discussions", label: "Discussions" },
-  { href: "/clips", label: "Clips" },
-  { href: "/fan-clubs", label: "Fan Clubs" },
-  { href: "/marketplace", label: "Marketplace" },
-  { href: "/creator", label: "Creator Hub" },
-  { href: "/industry", label: "Industry" },
-  { href: "/open-mics", label: "Open Mics" },
-  { href: "/festivals", label: "Festivals" },
-  { href: "/podcasts", label: "Podcasts" },
-  { href: "/compare", label: "Compare" },
-  { href: "/wrapped", label: "Wrapped" },
-  { href: "/pricing", label: "Pricing" },
+// Grouped so the long tail of pages can be scanned instead of read top to bottom.
+const moreGroups = [
+  {
+    heading: "Find shows",
+    items: [
+      { href: "/map", label: "Map" },
+      { href: "/discover", label: "Discovery Feed" },
+      { href: "/trending", label: "Trending" },
+      { href: "/open-mics", label: "Open Mics" },
+      { href: "/festivals", label: "Festivals" },
+      { href: "/compare", label: "Compare" },
+    ],
+  },
+  {
+    heading: "Your comedy",
+    items: [
+      { href: "/for-you", label: "For You" },
+      { href: "/following", label: "Following" },
+      { href: "/tickets", label: "My Tickets" },
+      { href: "/taste-profile", label: "Taste Profile" },
+      { href: "/wrapped", label: "Wrapped" },
+      { href: "/pricing", label: "Pricing" },
+    ],
+  },
+  {
+    heading: "Watch and talk",
+    items: [
+      { href: "/specials", label: "Specials" },
+      { href: "/clips", label: "Clips" },
+      { href: "/podcasts", label: "Podcasts" },
+      { href: "/news", label: "News" },
+      { href: "/feed", label: "Feed" },
+      { href: "/friends", label: "Friends" },
+      { href: "/fan-clubs", label: "Fan Clubs" },
+      { href: "/discussions", label: "Discussions" },
+    ],
+  },
+  {
+    heading: "For professionals",
+    items: [
+      { href: "/creator", label: "Creator Hub" },
+      { href: "/marketplace", label: "Marketplace" },
+      { href: "/industry", label: "Industry" },
+    ],
+  },
 ];
+
+const moreItems = moreGroups.flatMap(({ items }) => items);
 
 function isActive(href: string, pathname: string) {
   if (href === "/") return pathname === "/";
@@ -98,7 +121,7 @@ export function Nav() {
           <Link
             href="/search"
             className="md:hidden flex items-center justify-center min-w-[44px] min-h-[44px] -m-2 rounded-lg text-zinc-400 hover:text-brand-gold hover:bg-white/5 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-gold/50 focus:ring-offset-2 focus:ring-offset-brand-dark"
-            aria-label="Search"
+            aria-label="Search venues, comedians, and events"
             title="Search venues, comedians, and events"
           >
             <svg
@@ -153,15 +176,20 @@ export function Nav() {
                 >
                   More
                 </button>
-                <div className="absolute right-0 top-full mt-1 w-48 py-2 bg-brand-surface border border-zinc-700 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all z-50">
-                  {moreItems.map(({ href, label }) => (
-                    <Link
-                      key={href}
-                      href={href}
-                      className="block px-4 py-2 text-zinc-400 hover:text-white hover:bg-white/5 text-sm"
-                    >
-                      {label}
-                    </Link>
+                <div className="absolute right-0 top-full mt-1 w-[34rem] p-4 grid grid-cols-4 gap-4 bg-brand-surface border border-zinc-700 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all z-50">
+                  {moreGroups.map(({ heading, items }) => (
+                    <div key={heading}>
+                      <p className="px-2 pb-1 text-xs font-semibold text-zinc-500">{heading}</p>
+                      {items.map(({ href, label }) => (
+                        <Link
+                          key={href}
+                          href={href}
+                          className="block px-2 py-1.5 rounded text-zinc-400 hover:text-white hover:bg-white/5 text-sm"
+                        >
+                          {label}
+                        </Link>
+                      ))}
+                    </div>
                   ))}
                 </div>
               </li>

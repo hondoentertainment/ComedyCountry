@@ -10,6 +10,7 @@ test.describe("Following Page", () => {
     page,
   }) => {
     await page.goto("/");
+    await page.getByRole("button", { name: "More", exact: true }).hover();
     await page.getByRole("link", { name: "Following" }).click();
     await expect(page).toHaveURL(/\/auth\/signin/);
   });
