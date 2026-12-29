@@ -5,7 +5,7 @@ test.describe("Schedule Page", () => {
     await page.goto("/schedule");
     await expect(page.getByRole("heading", { name: "Schedule", level: 1 })).toBeVisible();
     await expect(
-      page.getByText(/National comedy calendar/i)
+      page.getByText(/for the next 30 days/i)
     ).toBeVisible();
   });
 
@@ -14,19 +14,19 @@ test.describe("Schedule Page", () => {
     await expect(page.locator('#from')).toBeVisible();
     await expect(page.getByPlaceholder("City")).toBeVisible();
     await expect(page.getByRole("combobox", { name: /state/i })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Filter" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Filter", exact: true })).toBeVisible();
   });
 
   test("filter form submits and updates URL", async ({ page }) => {
     await page.goto("/schedule");
     await page.getByPlaceholder("City").fill("New York");
-    await page.getByRole("button", { name: "Filter" }).click();
+    await page.getByRole("button", { name: "Filter", exact: true }).click();
     await expect(page).toHaveURL(/city=New\+?York/);
   });
 
   test("displays shows found count", async ({ page }) => {
     await page.goto("/schedule");
-    await expect(page.getByText(/show(s)? found/i)).toBeVisible();
+    await expect(page.getByText(/\d+ shows? from/i)).toBeVisible();
   });
 
   test("handles empty state when no shows", async ({ page }) => {

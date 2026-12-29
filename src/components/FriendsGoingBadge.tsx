@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { useSession } from "next-auth/react";
 import { logger } from "@/lib/logger";
 
 interface FriendInfo {
@@ -16,11 +17,14 @@ interface FriendsGoingBadgeProps {
 }
 
 export function FriendsGoingBadge({ eventId }: FriendsGoingBadgeProps) {
+  const { status } = useSession();
   const [friends, setFriends] = useState<FriendInfo[]>([]);
   const [count, setCount] = useState(0);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // Signed-out visitors have no friends list; asking only returns a 401 per card.
+    if (status !== "authenticated") return;
     fetch(`/api/friends-going/${eventId}`)
       .then((r) => {
         if (!r.ok) return null;
@@ -40,7 +44,7 @@ export function FriendsGoingBadge({ eventId }: FriendsGoingBadgeProps) {
         );
       })
       .finally(() => setLoading(false));
-  }, [eventId]);
+  }, [eventId, status]);
 
   if (loading || count === 0) return null;
 

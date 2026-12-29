@@ -490,18 +490,6 @@ describe("wallet-integration", () => {
       const tickets = [
         { id: "t1", userId: "u1", eventId: "e1", createdAt: new Date() },
         { id: "t2", userId: "u2", eventId: "e1", createdAt: new Date() },
-        {
-          id: "t1",
-          userId: "u1",
-          eventId: "e1",
-          createdAt: new Date(),
-        },
-        {
-          id: "t2",
-          userId: "u2",
-          eventId: "e1",
-          createdAt: new Date(),
-        },
       ];
 
       mockPrisma.ticket.findMany.mockResolvedValue(tickets);
@@ -534,12 +522,6 @@ describe("wallet-integration", () => {
     it("skips tickets that already have passes", async () => {
       const tickets = [
         { id: "t1", userId: "u1", eventId: "e1", createdAt: new Date() },
-        {
-          id: "t1",
-          userId: "u1",
-          eventId: "e1",
-          createdAt: new Date(),
-        },
       ];
 
       mockPrisma.ticket.findMany.mockResolvedValue(tickets);

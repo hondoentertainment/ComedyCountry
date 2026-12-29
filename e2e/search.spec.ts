@@ -4,7 +4,7 @@ test.describe("Search", () => {
   test("search bar is visible on desktop", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto("/");
-    await expect(page.getByPlaceholder("Search…")).toBeVisible();
+    await expect(page.getByRole("navigation").getByPlaceholder("Search...")).toBeVisible();
   });
 
   test("search page shows message for short query", async ({ page }) => {
@@ -23,12 +23,12 @@ test.describe("Search", () => {
   test("search input triggers dropdown on nav", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto("/");
-    const searchInput = page.getByPlaceholder("Search…");
+    const searchInput = page.getByRole("navigation").getByPlaceholder("Search...");
     await searchInput.fill("comedy");
     await searchInput.press("Tab");
     // Dropdown may show "Searching…" or results
     await expect(
-      page.getByText(/Searching|Comedians|Venues|Events|No results|View all results/)
+      page.getByText(/Searching|Comedians|Venues|Events|No results|View all results/).first()
     ).toBeVisible({ timeout: 5000 });
   });
 });

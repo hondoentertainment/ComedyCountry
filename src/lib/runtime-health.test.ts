@@ -18,6 +18,7 @@ describe("getReadinessSnapshot", () => {
 
   it("returns ready when env validates and the database is reachable", async () => {
     process.env.DATABASE_URL = "postgresql://user:password@localhost:5432/punchline_atlas";
+    process.env.DIRECT_DATABASE_URL = process.env.DATABASE_URL;
     process.env.NEXTAUTH_SECRET = "12345678901234567890123456789012";
     process.env.NEXTAUTH_URL = "https://punchlineatlas.com";
     process.env.SENTRY_DSN = "https://examplePublicKey@o0.ingest.sentry.io/0";

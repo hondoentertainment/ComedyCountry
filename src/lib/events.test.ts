@@ -117,8 +117,10 @@ describe("events", () => {
       expect(mockPrisma.event.findUnique).toHaveBeenCalledWith({
         where: { id: "e1" },
         include: expect.objectContaining({
-          venue: true,
+          venue: { include: { accessibilityTags: true, socialLinks: true } },
           comedians: expect.any(Object),
+          accessibilityTags: true,
+          fairPricePolicy: true,
         }),
       });
     });
@@ -307,6 +309,8 @@ describe("events", () => {
           include: {
             venue: true,
             comedians: { include: { comedian: true } },
+            accessibilityTags: true,
+            fairPricePolicy: true,
           },
         })
       );

@@ -200,10 +200,9 @@ export default async function SchedulePage({ searchParams }: PageProps) {
             const img = event.comedians[0]?.comedian?.headshotUrl;
             const trust = buildEventTrustSummary(event);
             return (
-              <Link
+              <article
                 key={event.id}
-                href={`/events/${event.id}`}
-                className="card-interactive flex flex-col sm:flex-row gap-4 p-0 overflow-hidden group"
+                className="card-interactive relative flex flex-col sm:flex-row gap-4 p-0 overflow-hidden group"
               >
                 {/* Spotify-style imagery */}
                 <div className="sm:w-40 sm:min-w-[160px] aspect-video sm:aspect-square bg-brand-charcoal relative overflow-hidden shrink-0">
@@ -233,10 +232,18 @@ export default async function SchedulePage({ searchParams }: PageProps) {
                 <div className="flex-1 min-w-0 p-4 sm:p-0 sm:py-4 sm:pr-4 flex flex-col sm:justify-center">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <h2 className="font-semibold text-white text-lg">{title}</h2>
+                      <h2 className="font-semibold text-white text-lg">
+                        {/* Stretched link: the whole card opens the event without nesting anchors */}
+                        <Link
+                          href={`/events/${event.id}`}
+                          className="after:absolute after:inset-0 after:content-['']"
+                        >
+                          {title}
+                        </Link>
+                      </h2>
                       <Link
                         href={`/venues/${event.venue.id}`}
-                        className="text-brand-gold hover:underline text-sm"
+                        className="relative z-10 text-brand-gold hover:underline text-sm"
                       >
                         {event.venue.name} — {event.venue.city}, {event.venue.state}
                       </Link>
@@ -246,7 +253,7 @@ export default async function SchedulePage({ searchParams }: PageProps) {
                         href={event.ticketUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-3 py-1.5 rounded-lg bg-brand-gold text-brand-dark text-sm font-semibold hover:bg-brand-gold/90 shrink-0"
+                        className="relative z-10 px-3 py-1.5 rounded-lg bg-brand-gold text-brand-dark text-sm font-semibold hover:bg-brand-gold/90 shrink-0"
                       >
                         Get tickets
                       </a>
@@ -267,7 +274,7 @@ export default async function SchedulePage({ searchParams }: PageProps) {
                       <Link
                         key={ec.id}
                         href={`/comedians/${ec.comedian.slug}`}
-                        className="text-xs text-zinc-500 hover:text-brand-gold"
+                        className="relative z-10 text-xs text-zinc-500 hover:text-brand-gold"
                       >
                         {ec.comedian.name}
                       </Link>
@@ -277,7 +284,7 @@ export default async function SchedulePage({ searchParams }: PageProps) {
                     <TrustBadges badges={trust.badges} freshness={trust.freshness} limit={3} />
                   </div>
                 </div>
-              </Link>
+              </article>
             );
           })}
         </div>

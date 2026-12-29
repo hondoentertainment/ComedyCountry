@@ -88,6 +88,9 @@ jobs:
       - name: Apply database migrations
         run: npx prisma migrate deploy
 
+      - name: Check that migrations match schema.prisma
+        run: npx prisma migrate diff --from-url "$DIRECT_DATABASE_URL" --to-schema-datamodel prisma/schema.prisma --exit-code
+
       - name: Lint
         run: npm run lint
 
@@ -96,7 +99,8 @@ jobs:
 
   smoke-tests:
     name: Production smoke tests
-    runs-on: ubuntu-latest
+    # The installed Playwright does not support newer Ubuntu images yet.
+    runs-on: ubuntu-24.04
     needs: validate
 
     services:
@@ -159,9 +163,8 @@ jobs:
           if-no-files-found: ignore
 
   unit-tests:
-    name: Unit test diagnostics
+    name: Unit tests
     runs-on: ubuntu-latest
-    continue-on-error: true
 
     services:
       postgres:
@@ -202,7 +205,8 @@ jobs:
 
   e2e:
     name: Full E2E diagnostics
-    runs-on: ubuntu-latest
+    # The installed Playwright does not support newer Ubuntu images yet.
+    runs-on: ubuntu-24.04
     needs: validate
     continue-on-error: true
 

@@ -6,6 +6,8 @@ vi.mock("next-auth", () => ({ getServerSession: vi.fn() }));
 vi.mock("@/lib/auth", () => ({ authOptions: {} }));
 vi.mock("@/lib/prisma", () => ({
   prisma: {
+    // requireAdmin re-reads the role from the database on every request.
+    user: { findUnique: vi.fn() },
     event: {
       findUnique: vi.fn(),
       update: vi.fn(),
@@ -48,10 +50,10 @@ describe("GET /api/admin/events/[id]", () => {
     await assertError(res, 401, "Not authenticated");
   });
 
-  it("returns 401 when not admin", async () => {
+  it("returns 403 when not admin", async () => {
     mockUserSession();
     const res = await GET(req.get("/api/admin/events/event-1"), params);
-    await assertError(res, 401, "Not authorized");
+    await assertError(res, 403, "Not authorized");
   });
 
   it("returns 404 when event not found", async () => {
@@ -105,13 +107,13 @@ describe("PATCH /api/admin/events/[id]", () => {
     await assertError(res, 401, "Not authenticated");
   });
 
-  it("returns 401 when not admin", async () => {
+  it("returns 403 when not admin", async () => {
     mockUserSession();
     const res = await PATCH(
       req.patch("/api/admin/events/event-1", { title: "Updated" }),
       params
     );
-    await assertError(res, 401, "Not authorized");
+    await assertError(res, 403, "Not authorized");
   });
 
   it("updates event title", async () => {
@@ -275,10 +277,10 @@ describe("DELETE /api/admin/events/[id]", () => {
     await assertError(res, 401, "Not authenticated");
   });
 
-  it("returns 401 when not admin", async () => {
+  it("returns 403 when not admin", async () => {
     mockUserSession();
     const res = await DELETE(req.delete("/api/admin/events/event-1"), params);
-    await assertError(res, 401, "Not authorized");
+    await assertError(res, 403, "Not authorized");
   });
 
   it("deletes event and returns confirmation", async () => {

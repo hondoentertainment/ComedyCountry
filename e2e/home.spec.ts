@@ -3,8 +3,8 @@ import { test, expect } from "@playwright/test";
 test.describe("Home Page", () => {
   test("loads and displays hero", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: /Find comedy|Anywhere/i, level: 1 })).toBeVisible();
-    await expect(page.getByText(/Discover venues|track comedian tours/i)).toBeVisible();
+    await expect(page.getByRole("heading", { name: /find the right comedy night/i, level: 1 })).toBeVisible();
+    await expect(page.getByText(/keep up with the comedians and venues/i)).toBeVisible();
   });
 
   test("hero links navigate to main sections", async ({ page }) => {
@@ -44,7 +44,7 @@ test.describe("Home Page", () => {
     if (count > 0) {
       const href = await venueLink.getAttribute("href");
       await venueLink.click();
-      await expect(page).toHaveURL(new RegExp(`^${(href ?? "").replace("/", "\\/")}`));
+      await expect(page).toHaveURL(href ?? "");
     }
   });
 });
