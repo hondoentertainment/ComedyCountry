@@ -99,7 +99,8 @@ jobs:
 
   smoke-tests:
     name: Production smoke tests
-    runs-on: ubuntu-latest
+    # The installed Playwright does not support newer Ubuntu images yet.
+    runs-on: ubuntu-24.04
     needs: validate
 
     services:
@@ -204,7 +205,8 @@ jobs:
 
   e2e:
     name: Full E2E diagnostics
-    runs-on: ubuntu-latest
+    # The installed Playwright does not support newer Ubuntu images yet.
+    runs-on: ubuntu-24.04
     needs: validate
     continue-on-error: true
 
